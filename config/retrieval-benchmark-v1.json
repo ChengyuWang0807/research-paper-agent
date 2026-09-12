@@ -1,0 +1,22 @@
+{
+  "version": "retrieval-benchmark-v1",
+  "database": "runs/visual-pilot-20260909-v2/index/literature.db",
+  "description": "Initial hand-labelled retrieval benchmark over the three-paper visual pilot corpus.",
+  "queries": [
+    {"id": "q01", "query": "citation quality recall precision valid ratio", "category": "table", "relevant_ids": ["e01e12878d267af2-chunk-6d0ad4c71b285d36", "e01e12878d267af2-chunk-cdb040f3c7caea61"]},
+    {"id": "q02", "query": "DeepSurvey multi-granularity refinement", "category": "method", "relevant_ids": ["e01e12878d267af2-chunk-119bcd1f9fd66893", "e01e12878d267af2-chunk-ba1f57648b6a17aa"]},
+    {"id": "q03", "query": "graph-backed retrieval hybrid filtering", "category": "figure", "relevant_ids": ["e01e12878d267af2-chunk-949814912e6da3d4", "e01e12878d267af2-chunk-43e8ac4ce661ebce"]},
+    {"id": "q04", "query": "Cohen kappa observed agreement chance agreement", "category": "formula", "relevant_ids": ["e01e12878d267af2-chunk-95fb6995aac5c35b"]},
+    {"id": "q05", "query": "Fleiss kappa annotators category item", "category": "formula", "relevant_ids": ["e01e12878d267af2-chunk-d6f2efe13e57fc9b"]},
+    {"id": "q06", "query": "STRUCTSURVEY structured information evolving domain graph", "category": "figure", "relevant_ids": ["cb501ac9e556ffc2-chunk-c6e5d0d3d7a2fddf", "cb501ac9e556ffc2-chunk-925638d844286eb0"]},
+    {"id": "q07", "query": "ROUGE performance comparison precision recall F-measure", "category": "table", "relevant_ids": ["cb501ac9e556ffc2-chunk-daecab5c83c82377", "cb501ac9e556ffc2-chunk-241d3566adbf6520"]},
+    {"id": "q08", "query": "structural metrics words per survey first-level section", "category": "table", "relevant_ids": ["cb501ac9e556ffc2-chunk-4a717bcf78fe8d59", "cb501ac9e556ffc2-chunk-5230437331968ece"]},
+    {"id": "q09", "query": "PaperQA2 agentic toolset action representations", "category": "figure", "relevant_ids": ["7d45adf85d98a9a2-chunk-68425a362c6016b4"]},
+    {"id": "q10", "query": "LitQA2 chunk size parsing algorithm precision accuracy recall", "category": "figure", "relevant_ids": ["7d45adf85d98a9a2-chunk-c1ccd8212dd6e5d8", "7d45adf85d98a9a2-chunk-3e157e82d9e22ad4"]},
+    {"id": "q11", "query": "citation traversal statistics", "category": "table", "relevant_ids": ["7d45adf85d98a9a2-chunk-18722889c158caf6"]},
+    {"id": "q12", "query": "survey generation content quality citation reliability", "category": "method", "relevant_ids": ["e01e12878d267af2-chunk-b8eb1716bf5c0771", "e01e12878d267af2-chunk-c7ffbca6843178b5"]},
+    {"id": "q13", "query": "global memory reviewer suggestion history actions memory compressor", "category": "figure", "relevant_ids": ["e01e12878d267af2-chunk-21008fc1b2cc8529"]},
+    {"id": "q14", "query": "LLM judge evaluation scores", "category": "table", "relevant_ids": ["cb501ac9e556ffc2-chunk-c6ccf321d09ec09c", "cb501ac9e556ffc2-chunk-525157a1a639a7c5"]},
+    {"id": "q15", "query": "precision accuracy recall parsing configuration", "category": "method", "relevant_ids": ["7d45adf85d98a9a2-chunk-6aa38f21acf37e17"]}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "description": "Post-hoc spot checks independently transcribed from rendered crops. Not an exhaustive or held-out accuracy benchmark. Never sent to the model.",
+  "source_hashes": {
+    "DeepSurvey": "e01e12878d267af25f6a7e6d872d110917f2df11584b2cd4fa87bd99d3e6cc07",
+    "STRUCTSURVEY": "cb501ac9e556ffc27e0042a0207f0dfe8923cbaf34848182d61ce1d3695a770f",
+    "PaperQA2": "7d45adf85d98a9a2f4e619f4f6c0e380c8ad842d678d50497ab5a20b6ae79f9c"
+  },
+  "table_cells": [
+    {"region": "ds-table2", "row": 5, "column": 1, "text": "0.728"},
+    {"region": "ds-table2", "row": 5, "column": 2, "text": "0.681"},
+    {"region": "ds-table2", "row": 6, "column": 2, "text": "0.654"},
+    {"region": "ds-table3", "row": 7, "column": 1, "text": "8.676"},
+    {"region": "ds-table3", "row": 6, "column": 6, "text": "9.400"},
+    {"region": "ds-table3", "row": 7, "column": 15, "text": "8.533"},
+    {"region": "ss-table1", "row": 1, "column": 3, "text": "4221.9"},
+    {"region": "ss-table1", "row": 4, "column": 3, "text": "4.40"},
+    {"region": "ss-table2", "row": 3, "column": 2, "text": ".4480 ± .0437"},
+    {"region": "ss-table2", "row": 8, "column": 2, "text": ".1465 ± .0193"}
+  ],
+  "merged_headers": [
+    {"region": "ds-table3", "row": 0, "column": 2, "text": "Core Quality", "rowspan": 1, "colspan": 5},
+    {"region": "ds-table3", "row": 0, "column": 7, "text": "Writing Quality", "rowspan": 1, "colspan": 4},
+    {"region": "ds-table3", "row": 0, "column": 11, "text": "Content Depth", "rowspan": 1, "colspan": 5}
+  ],
+  "formula_latex": [
+    {"region": "ds-eq1", "latex": "\\kappa=\\frac{p_o-p_e}{1-p_e}"},
+    {"region": "ds-eq2", "latex": "P_i=\\frac{1}{n(n-1)}\\sum_c n_{ic}(n_{ic}-1)"}
+  ],
+  "figure_edges": [
+    {"region": "ss-figure1", "source": "Evolving Domain Graph", "target": "Query Execution"},
+    {"region": "ss-figure1", "source": "Subgraph Generation", "target": "Draft Generation"},
+    {"region": "ss-figure1", "source": "Query Execution", "target": "Structured Information Extraction"}
+  ]
+}

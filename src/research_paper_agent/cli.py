@@ -42,6 +42,12 @@ def build_parser() -> argparse.ArgumentParser:
     stage_parser = subparsers.add_parser("stage-runs", help="list runs for one workflow stage")
     stage_parser.add_argument("--task-id", required=True)
     stage_parser.add_argument("--stage", required=True)
+    visual_parser = subparsers.add_parser("visual-process", help="transcribe selected PDF regions with DSH")
+    visual_parser.add_argument("--manifest", type=Path, required=True)
+    visual_parser.add_argument("--output", type=Path, required=True)
+    visual_parser.add_argument("--workers", type=int, default=2)
+    visual_parser.add_argument("--attempts", type=int, default=2)
+    visual_parser.add_argument("--render-only", action="store_true")
     return parser
 
 
@@ -49,6 +55,22 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     args = build_parser().parse_args(argv)
+    if args.command == "visual-process":
+        from .core.dsh_runner import DshSettings
+        from .parsing.visual import run_visual_batch
+
+        if not args.render_only and args.runner != "dsh":
+            raise SystemExit("visual-process requires --runner dsh (or --render-only); no mock visual results")
+        try:
+            task = run_visual_batch(
+                args.manifest, args.root, args.output, DshSettings.from_environment(),
+                workers=args.workers, attempts=args.attempts, render_only=args.render_only,
+            )
+        except (ValueError, FileNotFoundError) as error:
+            print(json.dumps({"error": str(error)}, ensure_ascii=False))
+            return 2
+        print(json.dumps(task, ensure_ascii=False, indent=2))
+        return 1 if task["status"] == "partial_failure" else 0
     if args.command == "overview":
         task = {"workflow": ResearchWorkflow.overview(), "runner_note": "04_experiment is a future conditional branch; 06_reliability is cross-cutting."}
         print(json.dumps(task, ensure_ascii=False, indent=2))

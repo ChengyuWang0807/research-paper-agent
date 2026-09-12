@@ -1,0 +1,12 @@
+# Overlay for the SDK profile; keep its tools, attachments and session storage.
+- id: llm-pi-ai
+  config:
+    providers:
+      qwen-vllm:
+        apiKeyEnv: !!js process.env.RPA_DSH_API_KEY_ENV || 'RPA_VLLM_API_KEY'
+        api: openai-completions
+        baseURL: !!js process.env.RPA_DSH_BASE_URL || 'https://ai-platform-service-deploy.agentsocean.com/innova-gateway/image-deployment/jiaosc1/qwen36-35b-a3b/v1'
+        models:
+          - id: !!js process.env.RPA_DSH_MODEL || 'qwen36-35b-a3b'
+            contextWindow: !!js Number(process.env.RPA_CONTEXT_WINDOW || 128000)
+            input: [text, image]

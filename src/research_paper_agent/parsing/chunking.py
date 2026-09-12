@@ -40,5 +40,10 @@ def chunk_document(document: DocumentIR, max_words: int = 450, overlap_words: in
                 if start + max_words >= len(words):
                     break
         for element in special_by_page[page.page]:
-            chunks.append(_make_chunk(element.content, element.content_type, element.page, element.section, element.source_text or element.content, asset_ref=element.asset_ref, element_id=element.element_id, parser_version=document.parser_version))
+            chunks.append(_make_chunk(
+                element.content, element.content_type, element.page, element.section,
+                element.source_text or element.content, asset_ref=element.asset_ref,
+                element_id=element.element_id, bbox=element.bbox, parser_version=document.parser_version,
+                **element.metadata,
+            ))
     return chunks

@@ -6,8 +6,9 @@ from urllib.request import Request, urlopen
 
 
 class OpenAICompatibleEmbedding:
-    def __init__(self, base_url: str, model: str, api_key: str | None = None, timeout: float = 60) -> None:
-        self.url = base_url.rstrip("/") + "/embeddings"
+    def __init__(self, base_url: str, model: str, api_key: str | None = None, timeout: float = 60, endpoint: str | None = None) -> None:
+        value = base_url.rstrip("/")
+        self.url = endpoint or (value if value.endswith("/embeddings") else value + "/embeddings")
         self.model = model
         self.api_key = api_key or os.getenv("RPA_EMBEDDING_API_KEY") or os.getenv("DEEPSEEK_API_KEY")
         self.timeout = timeout

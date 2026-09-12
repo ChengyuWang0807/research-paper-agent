@@ -1,0 +1,17 @@
+{
+  "description": "Manually selected PDF-point crops; page numbers are 1-based PDF pages, not printed page labels. PDF paths are relative to --root.",
+  "regions": [
+    {"id": "ds-table2", "pdf": "paper/02_文献综述与论文撰写/DeepSurvey/paper.pdf", "page": 7, "content_type": "table", "bbox": [145, 102, 465, 221]},
+    {"id": "ds-table3", "pdf": "paper/02_文献综述与论文撰写/DeepSurvey/paper.pdf", "page": 7, "content_type": "table", "bbox": [79, 228, 536, 358]},
+    {"id": "ss-table1", "pdf": "paper/02_文献综述与论文撰写/STRUCTSURVEY/paper.pdf", "page": 7, "content_type": "table", "bbox": [66, 68, 300, 171]},
+    {"id": "ss-table2", "pdf": "paper/02_文献综述与论文撰写/STRUCTSURVEY/paper.pdf", "page": 7, "content_type": "table", "bbox": [66, 178, 296, 345]},
+    {"id": "ds-figure2", "pdf": "paper/02_文献综述与论文撰写/DeepSurvey/paper.pdf", "page": 4, "content_type": "figure", "bbox": [79, 99, 536, 492]},
+    {"id": "ds-figure3", "pdf": "paper/02_文献综述与论文撰写/DeepSurvey/paper.pdf", "page": 5, "content_type": "figure", "bbox": [79, 99, 536, 282]},
+    {"id": "ss-figure1", "pdf": "paper/02_文献综述与论文撰写/STRUCTSURVEY/paper.pdf", "page": 2, "content_type": "figure", "bbox": [65, 68, 537, 285]},
+    {"id": "pq-figure1", "pdf": "paper/02_文献综述与论文撰写/PaperQA2/paper.pdf", "page": 2, "content_type": "figure", "bbox": [40, 55, 575, 496]},
+    {"id": "ds-eq1", "pdf": "paper/02_文献综述与论文撰写/DeepSurvey/paper.pdf", "page": 21, "content_type": "formula", "bbox": [80, 514, 534, 603]},
+    {"id": "ds-eq2", "pdf": "paper/02_文献综述与论文撰写/DeepSurvey/paper.pdf", "page": 21, "content_type": "formula", "bbox": [80, 609, 534, 673]},
+    {"id": "ds-eq8", "pdf": "paper/02_文献综述与论文撰写/DeepSurvey/paper.pdf", "page": 24, "content_type": "formula", "bbox": [80, 104, 534, 221]},
+    {"id": "ds-eq10", "pdf": "paper/02_文献综述与论文撰写/DeepSurvey/paper.pdf", "page": 24, "content_type": "formula", "bbox": [80, 287, 534, 380]}
+  ]
+}

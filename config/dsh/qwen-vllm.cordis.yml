@@ -18,6 +18,7 @@
         models:
           - id: !!js process.env.RPA_DSH_MODEL || 'qwen36-35b-a3b'
             contextWindow: !!js Number(process.env.RPA_CONTEXT_WINDOW || 128000)
+            input: [text, image]
 
 - id: sandbox
   name: '@deepseek-ai/dsh-sandbox-local'

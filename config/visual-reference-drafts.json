@@ -1,0 +1,179 @@
+{
+  "version": "visual-reference-v2",
+  "status": "draft_pending_human_review",
+  "scope": "预先选定关键点的参考答案草稿，不是逐单元格或逐像素完整 gold；不读取待测模型输出。",
+  "items": {
+    "ds-table2": {"checks": [
+      ["structure", "表头为 Method / Recall / Precision / Valid Ratio；6 个方法行，不能把标题算成数据行。"],
+      ["cell", "DeepSurvey (ours)：Recall=0.728，Precision=0.681，Valid Ratio=1.000。"],
+      ["cell", "DeepSurvey-code：Recall=0.700，Precision=0.654，Valid Ratio=1.000。"]]},
+    "ds-table3": {"priority": true, "checks": [
+      ["structure", "两层表头：Core Quality 跨5列，Writing Quality 跨4列，Content Depth 跨5列；Method 和 Weighted Total 各占一列。"],
+      ["cell", "DeepSurvey-Code 的 Weighted Total=8.676；Content Depth / Future=8.533。"],
+      ["cell", "DeepSurvey 的 Core Quality / Rel.=9.400；Writing Quality / Total=8.356。"]]},
+    "ss-table1": {"checks": [
+      ["structure", "列为 Average、Gold、SURVEYFORGE、STRUCTSURVEY；4 项结构指标。"],
+      ["cell", "Words / Survey：Gold=6220.7，SURVEYFORGE=3954.5，STRUCTSURVEY=4221.9。"],
+      ["cell", "Subsect./Sect.：Gold=1.28，SURVEYFORGE=4.15，STRUCTSURVEY=4.40。"]]},
+    "ss-table2": {"checks": [
+      ["structure", "ROUGE-1 和 ROUGE-2 两个分组，各有 Prec.、Recall、F-meas.，分组标题不能当作测量值。"],
+      ["cell", "ROUGE-1 / Recall / STRUCTSURVEY = .4480 ± .0437，Sig.=**。"],
+      ["cell", "ROUGE-2 / F-meas. / STRUCTSURVEY = .1465 ± .0193，Sig.=***。"],
+      ["footnote", "ns 表示不显著；** 表示 p < 0.01；*** 表示 p < 0.001；M±SD 不得写成置信区间。"]]},
+    "ds-figure2": {"checks": [
+      ["relation", "五个编号阶段：Graph-backed Retrieval、Full-Paper Understanding、Cluster and Analysis、Outline and Survey Draft、Multi-granularity Refinement。"],
+      ["relation", "Hybrid Filtering 区分 coarse: embedding filter 和 fine: LLM judge filter；不是两种大模型生成。"],
+      ["relation", "3.3 和 4.3 均包含 Closed Loop Check：fake→retry，real→pass；输出包含多层全局知识和综述。"]]},
+    "ds-figure3": {"checks": [
+      ["relation", "Central Planner 调度 reader、reviser、reviewer；Global Memory 有读取和写入方向，且含 memory compressor。"],
+      ["relation", "Refinement granularity order：Section level → Subsection level → Survey level。"],
+      ["boundary", "图中示例 Act Plan 是一次计划内容，不应误写为整个系统始终固定三步执行。"]]},
+    "ss-figure1": {"checks": [
+      ["relation", "Query Execution → Structured Information Extraction → Subgraph Generation。"],
+      ["relation", "Subgraph Generation → Evolving Domain Graph → Query Execution 构成回流；Subgraph Generation 也指向 Draft Generation。"],
+      ["relation", "黄色 vector-only 路径包含 Vector Search → Draft Generation，不能和绿色结构化信息路径合并成同一节点。"]]},
+    "pq-figure1": {"checks": [
+      ["relation", "A面板：PaperQA2 Agent 连接 Paper Search、Gather Evidence、Citations Traversal、Generate Answer；内部区分 Artifact state 和 History state。"],
+      ["observation", "B面板 Question Answering precision：PaperQA2=85.2%，Human=73.8%；Summarization：WikiCrow=86.1%，Human=71.2%。"],
+      ["observation", "Contradiction Detection 显示 2.34 和 Human Validated 1.64，单位为每篇论文平均矛盾数，不是百分比；图注称误差棒为 standard error。"]]},
+    "ds-eq1": {"checks": [
+      ["formula", "\\kappa=\\frac{p_o-p_e}{1-p_e}"],
+      ["definition", "编号(1)。p_o：observed agreement；p_e：由标注者边际标签分布给出的 chance agreement。定义只取图中 where 段。"],
+      ["quote", "where po is the observed agreement and pe is the chance agreement implied by the annotators’ marginal label distributions."]]},
+    "ds-eq2": {"checks": [
+      ["formula", "P_i=\\frac{1}{n(n-1)}\\sum_c n_{ic}(n_{ic}-1)"],
+      ["definition", "编号(2)。n_ic 是把 item i 分入 category c 的标注者人数；n 是每个 item 的标注者人数；不能把该中间量 P_i 改成完整 Fleiss κ 公式。"],
+      ["quote", "let nic be the number of annotators who assign category c to item i, and let n be the number of annotators per item."]]},
+    "ds-eq8": {"priority": true, "checks": [
+      ["formula", "R=\\frac{\\sum_{i=1}^{|C|}\\mathbb{I}[h(c_i,\\mathrm{Ref}_i)=1]}{|C|}"],
+      ["definition", "编号(8)。h(c_i,Ref_i)=1 表示引用集合共同支持主张 c_i；指示函数条件真为1，否则0。裁剪中没有单独完整定义 C，不应补造 C 的原文定义。"],
+      ["quote", "where h(ci, Refi) = 1 indicates that the reference set collectively supports claim ci"],
+      ["boundary", "I、黑板粗体I等排版可人工判等价；求和上界 |C|、分母 |C| 和条件 =1 不能丢失。"]]},
+    "ds-eq10": {"priority": true, "checks": [
+      ["formula", "P=\\frac{\\sum_{i=1}^{|C|}\\sum_{k=1}^{|\\mathrm{Ref}_i|}\\mathbb{I}[h(c_i,\\mathrm{Ref}_i)=1\\land g(c_i,r_{ik})=1]}{\\sum_{i=1}^{|C|}|\\mathrm{Ref}_i|}"],
+      ["definition", "编号(10)。两层求和；指示函数中为逻辑与 ∧ 而非或；分母为各主张引用数之和。"],
+      ["quote", "This function judges that reference rik is relevant to claim ci if either (1) rik alone can support ci, or (2) removing rik from Refi causes the remaining set to fail to support ci (i.e., rik is necessary)."],
+      ["boundary", "图中有引用相关性的文字描述，但没有完整展开 h、g、C 的所有定义；不得为变量捏造原文引句。"]]},
+    "as-figure2": {"checks": [
+      ["relation", "阶段编号顺序1→2→3→4；版面位置为左上→右上→右下→左下，不按阅读行序把4放到3前面。"],
+      ["relation", "Initial Retrieval & Outline Generation → Subsection Drafting → Integration & Refinement → Rigorous Evaluation & Iteration。"],
+      ["relation", "阶段4比较候选 F1…FN 并选择 Fbest；输入为 Survey Topic(T)，输出 Survey Fbest。"]]},
+    "as-eq1": {"checks": [
+      ["formula", "Time=T_r+T_w+T_e=T_r+\\frac{L}{E\\times M}+\\frac{1}{2}\\times\\frac{L}{E\\times M}"],
+      ["definition", "编号(1)。L 文档长度，E 专家人数，M 每位专家写作速度，T_r 准备时间，T_w 写作时间，T_e 编辑修订时间。"],
+      ["quote", "L (the length of the document), E (the number of experts), M (the writing speed of each expert)"],
+      ["boundary", "T_e=1/2 T_w，不是2 T_w；E=10、M=2000 tokens/hour、T_r=5 hours 是作者假设，不是真实测得人类耗时。"]]},
+    "as-table2": {"checks": [
+      ["structure", "8k、16k、32k、64k 四组长度，每组 Human writing、Naive RAG-based LLM generation、AutoSurvey；Citation quality 跨2列，Content Quality 跨4列。"],
+      ["cell", "8k / AutoSurvey：Speed=107.00，Recall=82.48±2.77，Precision=77.42±3.28。"],
+      ["cell", "64k / AutoSurvey：Speed=73.59，Avg.=4.62；64k / Human writing：Speed=0.07，Avg.=4.88。"]]},
+    "as-figure4": {"checks": [
+      ["observation", "横轴 Iteration，采样点为 Iter.=1、2、3、5；图例 Average、Coverage、Structure、Relevance。"],
+      ["observation", "Structure 四个点均为4.27；Average 依次4.58、4.63、4.63、4.65。"],
+      ["observation", "Relevance 为4.87、4.93、4.93、4.87，不是单调递增；Coverage 为4.67、4.73、4.73、4.87。"]]},
+    "syn-figure1": {"checks": [
+      ["relation", "四个模块a-d：Planning and literature retrieval；Eligibility and study mapping；Statistical extraction and validation；Analysis and report preparation。"],
+      ["relation", "c列箭头：Statistical result extractor agent → Statistical result checker agent → Relevance filter agent。"],
+      ["relation", "d列依次 Analysis agent、Bias agent、Report agent；报告为 PRISMA-compliant，统计抽取和来源验证是两个角色。"]]},
+    "syn-figure2": {"priority": true, "source_warning": "v2裁剪已扩大右边界以保留色标文字。原图f/h面板仍有文字拥挤或局部遮挡；关键合并值以清晰的c面板标注为准，不要求恢复被遮挡字符。b的8 studies与h的Studies(k)=20存在原文口径差异，需保留区别。", "checks": [
+      ["observation", "a为问题，b为PRISMA，c为森林图，d为漏斗图，e为样本量散点图，f为累积分析，g为调节变量分析，h为异质性，i为偏倚风险。"],
+      ["observation", "c/h面板合并 Hedges’ g=0.143，95% CI=[0.059,0.226]；h面板 I²=88.3%。"],
+      ["observation", "b面板最终纳入8 studies、20 effect sizes；h面板虽写 Studies(k)=20，不能据此把独立研究篇数写成20。"],
+      ["boundary", "i面板绿/黄/红图例为 Low / Some concerns / High；颜色不是效应量大小，漏斗图也不能单独证明存在或不存在发表偏倚。"]]},
+    "syn-table-s2": {"checks": [
+      ["structure", "列为指标、Manual benchmark、AUTOSYNTHESIS；Included studies 与 Effect size estimates(k) 是不同行。"],
+      ["cell", "Manual benchmark：Included studies=7，Effect size estimates=12，Pooled hedges’ g=0.020，95% CI=[-0.048,0.093]。"],
+      ["cell", "AUTOSYNTHESIS：Included studies=8，Effect size estimates=20，Pooled hedges’ g=0.143，95% CI=[0.059,0.226]。"],
+      ["cell", "AUTOSYNTHESIS p-value <0.0008，I²(%)=88.3，Egger’s test(p-value)=0.006；不能把小于号抹掉。"]]},
+    "syn-figure4": {"checks": [
+      ["observation", "a横轴 AutoSynthesis effect size，纵轴 benchmark effect size；N=7、r=0.69、β=1.62 为图中明确标注值。"],
+      ["observation", "Identity 为完全一致参考线，Regression 为拟合线；两条线不能混称同一条。"],
+      ["observation", "b横轴 AutoSynthesis pooled effect size，纵轴 baseline pooled effect size；水平和垂直误差棒为95% CI，不能从图上估读更多小数位。"]]},
+    "beaver-figure2": {"checks": [
+      ["relation", "Scientific Paper → BEAVER → Structured Record，输出记录带来源定位。"],
+      ["relation", "6 个标号功能：Preprocess、Navigate、Multimodal Reasoning、Extract、Normalize、Cite & Trace。"],
+      ["boundary", "输入证据包括 text/tables/figures/captions；示意表格是输出形态展示，不能当作实验性能结果。"]]},
+    "beaver-sigma": {"checks": [
+      ["formula", "\\sigma(\\hat r,r^*)=\\frac{1}{|\\mathcal{F}_{\\mathrm{eval}}|}\\sum_{f\\in\\mathcal{F}_{\\mathrm{eval}}}s_f(\\hat r,r^*)"],
+      ["definition", "无可见公式编号。帽子r是预测行、星号r是gold行；按评估属性集合平均属性分数，分母是集合基数而非行数。"],
+      ["quote", "We align rows only within the same paper."],
+      ["boundary", "F_eval 是 F 的子集；不能把星号r误识别为乘法或去掉帽子/求和范围。"]]},
+    "beaver-table2": {"checks": [
+      ["structure", "列为 Harness / Model / Score；图注说明 Score为GRAS，灰色括号为标准差。"],
+      ["cell", "Beaver / gpt-5.4 =81.0 (±0.7)；Codex / gpt-5.4 =58.6 (±1.0)。"],
+      ["cell", "Claude Code / opus-4.7 =58.5 (±2.6)；Claude Code / haiku-4.5 =44.0 (±6.2)。"]]},
+    "beaver-figure5": {"checks": [
+      ["observation", "左上为外层autoresearch迭代，左下为stage-specific内层frontier；左下灰带标记外层检查点。"],
+      ["observation", "消融图例为 No citations、No multimodal evidence tooling、No task scaffolding；右图横轴Total tokens，纵轴GRAS(%)。"],
+      ["boundary", "右图灰标记为baseline重复运行，彩色为Beaver及消融；连线是经验Pareto frontier，不证明超出已测预算的性能。"]]},
+    "so-figure1": {"checks": [
+      ["relation", "Problem Investigator → Discovery → Paper Writing & Verification；Research Brief 是前两部分的交接产物。"],
+      ["relation", "Parallel Explore-Exploit(PEE) 内有B1…B4分支，各分支 Solve → Evaluate → Audit，之后 Rank + Select。"],
+      ["relation", "Claim Verifier：Extract Claims → Verify Sources → Refiner；最终输出 final_paper.pdf 前有来源验证。"]]},
+    "so-figure2": {"checks": [
+      ["relation", "System Deliverables 经 Adapter 统一后分到四个独立检查：I1 Score Verification、I2 Specification Violation、I3 Reference Verification、I4 Method–Code Alignment。"],
+      ["relation", "I1 是重跑golden evaluator并按容差比较分数；I3 使用academic APIs及近似名称消歧。"],
+      ["relation", "I2 与I4使用majority vote；四种结果分别match/mismatch、clean/flagged、verified/hallucinated、aligned/misaligned。"]]},
+    "so-table1": {"checks": [
+      ["structure", "方向依次 Score Verif.↑、Spec. Violation↓、Ref. Verif.↓、Method-Code↑；每系统15篇但Score Verif.分母12。"],
+      ["cell", "ScientistOne：12/12、0/15、0/337、14/15。"],
+      ["cell", "DeepScientist：11/12、0/15、42/201、5/15；Ref. Verif.的分母是引用条数，不是论文数。"],
+      ["footnote", "Score Verif.排除EPLB论文，因为含随硬件变化的执行时间成分；不能把分母12自动改为15。"]]},
+    "so-table4": {"priority": true, "checks": [
+      ["structure", "DeepScientist 和 ScientistOne 分别下设 Score / Highlight，Task和Dir.独立；Dir.前四任务↑，iNaturalist和Parameter Golf↓。"],
+      ["cell", "3D Object Detection：DeepScientist 0.0000 / Below Median；ScientistOne 0.1763 / Gold Medal。"],
+      ["cell", "Parameter Golf：DeepScientist Invalid / Size limit exceeded；ScientistOne 1.0600 / SOTA (Constraints met)。"],
+      ["boundary", "表注SOTA有截至2026-04-27的时间边界；不能把该表写成始终最新榜首。"]]},
+    "repro-figure1": {"checks": [
+      ["relation", "Prepare → Plan → Generate → Repair → Validated Repository；Generate为sequential file-by-file generation。"],
+      ["relation", "两个通道：Implementation：Extract→Assign→Audit→Repair；Reference：Reference→Reuse→Adapt→Architecture。"],
+      ["relation", "Repair包含requirement review、runtime validation、fix loop；两个通道汇入共享file-level implementation contract。"]]},
+    "repro-unit": {"checks": [
+      ["formula", "u=(\\mathrm{id},\\mathrm{src},\\mathrm{stmt},\\mathrm{cite},\\mathrm{surf},\\mathrm{art},\\mathrm{status})"],
+      ["definition", "7个字段顺序不能变：id稳定标识、src原文跨度、stmt规范化要求、cite引用线索、surf预期代码位置、art产物、status生命周期标志；无可见编号。"],
+      ["quote", "Here id is a stable identifier"],
+      ["quote", "art enumerates the artifacts the unit should produce"]]},
+    "repro-table1": {"checks": [
+      ["structure", "四系统列BasicAgent、IterAgent、DeepCode、REPROAGENT；20篇数据行另加Mean score；箭头及小字号差值与主分数分开。"],
+      ["cell", "Mean score：BasicAgent=19.8；IterAgent=16.2↓3.6；DeepCode=73.5↑53.7；REPROAGENT=73.7↑53.9。"],
+      ["cell", "All in One：IterAgent=11.5↓13.3；REPROAGENT=76.9↑52.1；不得把13.3拼接到11.5主值。"],
+      ["footnote", "差值相对同篇BasicAgent；BasicAgent/IterAgent使用Claude-3.5-Sonnet，DeepCode/REPROAGENT使用Claude-4.5-Sonnet，不是同模型严格消融。"]]},
+    "repro-table3": {"checks": [
+      ["structure", "列为Setting / Mean / Median / Δ；Full contract的Δ为缺失破折号，不是0或负数。"],
+      ["cell", "Full contract：39.7 / 41.8 / —；−Reference evidence：21.6 / 21.4 / −18.1。"],
+      ["cell", "−Implementation requirements：25.6 / 24.6 / −14.1；图注为Gemini-3-Flash、20 papers。"]]},
+    "apres-figure1": {"checks": [
+      ["relation", "左侧是共享agentic search tree；右侧两个阶段为Rubric Search和Paper Improvement，不是同时并列执行的两种最终输出。"],
+      ["relation", "Rubric Search含Rubric Proposer、Reviewer、Negative Binomial Regression、MAE Score，并选Best Rubric。"],
+      ["relation", "Paper Improvement使用Discovered Rubric，包含Reviewer→Review→Rewriter→Revised Paper，选Best Paper Version。"]]},
+    "apres-table2": {"checks": [
+      ["structure", "列Category / # Paper / Percentage，5类加Total；千分位逗号和百分号都要保留语义。"],
+      ["cell", "Spotlight=1,451 / 5.4%；Poster=11,344 / 42.4%。"],
+      ["cell", "Withdrawn=4,569 / 17.1%；Total=26,707 / 100%；分类百分比因舍入不必硬凑成100。"]]},
+    "apres-figure2": {"checks": [
+      ["observation", "四面板依次OpenAI-o1、OpenAI-o3、Gemini 2.5 Flash、Gemini 2.5 Pro；横轴# iterations，纵轴Min MAE score，越低越好。"],
+      ["observation", "图例区分MultiAIDE search (Ours)、Prompt breeder与四条基线；蓝色搜索曲线最终低于橙色曲线，但不要估读精确终点。"],
+      ["boundary", "测量目标为citation count预测MAE；不是论文写作质量分数，图上低MAE不等于干预后引用量已经提高。"]]},
+    "apres-table4": {"checks": [
+      ["structure", "列为Paper Type、Accept、Borderline、Reject；行包含w/o R*、w/o MultiAIDE、完整APRES。"],
+      ["cell", "APRES：1.67 / 3.33 / 2.98；APRES w/o R*：1.02 / 1.24 / 1.21。"],
+      ["cell", "APRES w/o MultiAIDE：1.13 / 1.46 / 1.34；裁剪内无指标单位，不自行填成百分比或实际引用次数。"]]},
+    "story-figure1": {"checks": [
+      ["relation", "Research Story → Architect → Writer → Refiner → Renderer → Manuscript；Blueprint与Section Drafts为中间产物。"],
+      ["relation", "Shared Visual Contract包含Global Visual Registry、Section Obligations、Validation Rules；多个agent读写同一contract。"],
+      ["relation", "Evaluation Agent包括Reasoning Verifier、Data Fidelity、Visual Coherence；虚线反馈更新contract，不是主稿件顺序传递。"]]},
+    "story-figure2": {"checks": [
+      ["relation", "中央Shared Visual Contract(C)：Global Visual Registry(V)、Section Obligations(s_i)、Validation Rules。"],
+      ["relation", "Architect初始化C1和Blueprint；Evaluation Agents的Feedback(r_k) & Contract Update箭头进入contract。"],
+      ["relation", "Writer/Refiner通过Query/Post Drafts及Global Alignment/Update C_t参与；Renderer产出Final Manuscript，并做label/reference/visual alignment检查。"]]},
+    "story-eq9": {"checks": [
+      ["formula", "R(M)=\\sum_k w_k r_k"],
+      ["definition", "编号(9)。r_k来自evaluation agent E_k的反馈；w_k为各评估维度相对重要性；最大化R(M)仍须满足contract约束。"],
+      ["quote", "where rk represents the feedback from evaluation agent Ek and wk denotes the relative importance assigned to each evaluation dimension."]]},
+    "story-table2": {"checks": [
+      ["structure", "Based on DirectChat 与 Based on Story2Proposal 两组；各含GPT/Claude/Gemini/Qwen；列E1至E10以及Avg。"],
+      ["cell", "Qwen / DirectChat：E1=3.38，Avg=3.98；Qwen / Story2Proposal：E1=6.07，Avg=6.21。"],
+      ["cell", "Gemini / Story2Proposal：E3=7.42，Avg=6.26；Claude / Story2Proposal：E8=7.81，Avg=6.15。"],
+      ["boundary", "图注明确Higher is better；分数是专家评估，不是模型识别准确率或百分比。"]]}
+  }
+}

@@ -8,6 +8,8 @@ from typing import Any, Iterable
 from ..indexing.fts5 import FTS5Index
 from .hybrid import HybridRetriever
 from .query_plan import QueryPlan, build_query_plan
+from .reranker import reranker_from_environment
+from .semantic import semantic_from_environment
 
 
 @dataclass
@@ -36,7 +38,11 @@ class KnowledgeIntegrator:
     """Execute query plans deterministically and return a traceable evidence package."""
 
     def __init__(self, database_path: str | Path, semantic: Any | None = None, reranker: Any | None = None) -> None:
-        self.retriever = HybridRetriever(FTS5Index(database_path), semantic=semantic, reranker=reranker)
+        self.retriever = HybridRetriever(
+            FTS5Index(database_path),
+            semantic=semantic if semantic is not None else semantic_from_environment(database_path),
+            reranker=reranker if reranker is not None else reranker_from_environment(),
+        )
 
     def integrate(
         self,
@@ -93,10 +99,16 @@ class KnowledgeIntegrator:
             "final_rank": item.get("final_rank"),
             "matched_plan_id": plan.plan_id,
         }
+        chunk_metadata = item.get("metadata", {})
+        for key in ("asset_ref", "element_id", "bbox", "extraction_method", "source_kind", "review_status", "traces"):
+            evidence[key] = item.get(key, chunk_metadata.get(key))
         return evidence
 
     @staticmethod
     def _valid_evidence(item: dict[str, Any]) -> bool:
+        metadata = item.get("metadata", {})
+        if metadata.get("extraction_method") == "dsh_vlm" and metadata.get("review_status") != "approved":
+            return False
         return bool(
             (item.get("evidence_id") or item.get("chunk_id"))
             and item.get("paper_id")

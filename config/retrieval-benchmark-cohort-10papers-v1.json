@@ -1,0 +1,268 @@
+{
+  "version": "retrieval-benchmark-cohort-10papers-v1",
+  "database": "runs/retrieval-cohort-10papers-v1/index/literature.db",
+  "description": "User-approved retrieval benchmark over the 10-paper cohort.",
+  "annotation_source": "C:\\Users\\14165\\Downloads\\retrieval-annotation-decisions (1).json",
+  "paper_count": 10,
+  "query_count": 20,
+  "queries": [
+    {
+      "id": "q01",
+      "query": "APRES 系统要解决论文写作与评审中的什么问题？",
+      "category": "paper_method",
+      "paper": "APRES",
+      "retrieval_query": "APRES problem scientific paper writing peer review inconsistent feedback",
+      "relevant_ids": [
+        "3bd411440b549c6c-chunk-f8b9a557b67de15e",
+        "3bd411440b549c6c-chunk-1179eb494dd74211",
+        "3bd411440b549c6c-chunk-b3e393980043cfff",
+        "3bd411440b549c6c-chunk-aaf720447501df9e",
+        "3bd411440b549c6c-chunk-641b084fc5009a08"
+      ]
+    },
+    {
+      "id": "q02",
+      "query": "APRES 如何利用大语言模型帮助作者修改论文，同时避免改变科学结论？",
+      "category": "paper_method",
+      "paper": "APRES",
+      "retrieval_query": "APRES large language model revise paper preserve core scientific content",
+      "relevant_ids": [
+        "3bd411440b549c6c-chunk-f8b9a557b67de15e",
+        "3bd411440b549c6c-chunk-bb0067f167c12277",
+        "3bd411440b549c6c-chunk-155b8d582567d8bf",
+        "3bd411440b549c6c-chunk-641b084fc5009a08",
+        "3bd411440b549c6c-chunk-aaf720447501df9e"
+      ]
+    },
+    {
+      "id": "q03",
+      "query": "AutoSurvey 的目标是什么，它如何自动生成科学综述？",
+      "category": "paper_method",
+      "paper": "AutoSurvey",
+      "retrieval_query": "AutoSurvey goal automatically generate scientific literature surveys retrieval outline drafting refinement",
+      "relevant_ids": [
+        "873bd26a183a8d63-chunk-2ba49100d3bcea13",
+        "873bd26a183a8d63-chunk-668ab81162158e85",
+        "873bd26a183a8d63-chunk-82a53520a919383b",
+        "873bd26a183a8d63-chunk-9485eb8136fb4368"
+      ]
+    },
+    {
+      "id": "q04",
+      "query": "AutoSurvey 如何按主题聚类论文并组织综述结构？",
+      "category": "paper_method",
+      "paper": "AutoSurvey",
+      "retrieval_query": "AutoSurvey organize survey structure topic clustering outline subsection drafting",
+      "relevant_ids": [
+        "873bd26a183a8d63-chunk-89f66bd30418ed38",
+        "873bd26a183a8d63-chunk-2ba49100d3bcea13",
+        "873bd26a183a8d63-chunk-668ab81162158e85",
+        "873bd26a183a8d63-chunk-82a53520a919383b",
+        "873bd26a183a8d63-chunk-9485eb8136fb4368"
+      ]
+    },
+    {
+      "id": "q05",
+      "query": "AutoSynthesis 是什么系统，面向什么类型的证据综合任务？",
+      "category": "paper_method",
+      "paper": "AutoSynthesis",
+      "retrieval_query": "AutoSynthesis end-to-end multi-agent automated meta-analysis evidence synthesis",
+      "relevant_ids": [
+        "ec4e78b7edb56fe7-chunk-833d3078baaae23d",
+        "ec4e78b7edb56fe7-chunk-a7a9c1ff0fbd6a43",
+        "ec4e78b7edb56fe7-chunk-c749979076d2351c",
+        "ec4e78b7edb56fe7-chunk-88282aafd05c9266"
+      ]
+    },
+    {
+      "id": "q06",
+      "query": "AutoSynthesis 为什么强调证据综合，以及它试图自动化哪些步骤？",
+      "category": "paper_method",
+      "paper": "AutoSynthesis",
+      "retrieval_query": "AutoSynthesis evidence synthesis automate search screening eligibility extraction effect sizes meta-analysis",
+      "relevant_ids": [
+        "ec4e78b7edb56fe7-chunk-833d3078baaae23d",
+        "ec4e78b7edb56fe7-chunk-a7a9c1ff0fbd6a43",
+        "ec4e78b7edb56fe7-chunk-c749979076d2351c",
+        "ec4e78b7edb56fe7-chunk-88282aafd05c9266"
+      ]
+    },
+    {
+      "id": "q07",
+      "query": "Beaver 为科学文献整理构建了怎样的 agent harness？",
+      "category": "paper_method",
+      "paper": "Beaver",
+      "retrieval_query": "Beaver agent harness scientific literature curation multimodal evidence provenance",
+      "relevant_ids": [
+        "f2598fdc57f6360a-chunk-2788df9a62932296",
+        "f2598fdc57f6360a-chunk-ec789b5151dfe18e",
+        "f2598fdc57f6360a-chunk-f40656f7b69aa71a"
+      ]
+    },
+    {
+      "id": "q08",
+      "query": "Beaver 为什么需要准确刻画科学文献整理任务？",
+      "category": "paper_method",
+      "paper": "Beaver",
+      "retrieval_query": "Beaver scientific literature curation task multimodal evidence cross-source reasoning structured normalization traceability",
+      "relevant_ids": [
+        "f2598fdc57f6360a-chunk-6c576bc50209e1ca",
+        "f2598fdc57f6360a-chunk-2788df9a62932296",
+        "f2598fdc57f6360a-chunk-ec789b5151dfe18e"
+      ]
+    },
+    {
+      "id": "q09",
+      "query": "DeepSurvey 如何提升自动综述的分析深度和引用可靠性？",
+      "category": "paper_method",
+      "paper": "DeepSurvey",
+      "retrieval_query": "DeepSurvey improve analysis depth citation reliability retrieval outline planning synthesis refinement memory",
+      "relevant_ids": [
+        "e01e12878d267af2-chunk-c019203c85871af4",
+        "e01e12878d267af2-chunk-cf84e0526e28e34e",
+        "e01e12878d267af2-chunk-61cac6e85182ab94",
+        "e01e12878d267af2-chunk-fb8486572d318c18"
+      ]
+    },
+    {
+      "id": "q10",
+      "query": "DeepSurvey 的整体工作流包含哪些主要阶段？",
+      "category": "paper_method",
+      "paper": "DeepSurvey",
+      "retrieval_query": "DeepSurvey workflow literature retrieval outline planning content synthesis post-processing",
+      "relevant_ids": [
+        "e01e12878d267af2-chunk-c019203c85871af4"
+      ]
+    },
+    {
+      "id": "q11",
+      "query": "PaperQA2 在科学知识综合任务上取得了什么能力或结果？",
+      "category": "paper_method",
+      "paper": "PaperQA2",
+      "retrieval_query": "PaperQA2 scientific knowledge synthesis capabilities factual accuracy citations contradiction detection",
+      "relevant_ids": [
+        "7d45adf85d98a9a2-chunk-25e0ddf09fbdd937",
+        "7d45adf85d98a9a2-chunk-6d27d4642cd154c5",
+        "7d45adf85d98a9a2-chunk-b495ae2026405075",
+        "7d45adf85d98a9a2-chunk-474b425af0515773"
+      ]
+    },
+    {
+      "id": "q12",
+      "query": "PaperQA2 为什么认为通用问答基准不适合直接评估科学研究性能？",
+      "category": "paper_method",
+      "paper": "PaperQA2",
+      "retrieval_query": "PaperQA2 general question answering benchmarks unsuitable scientific research evaluation expert real literature multi-step evidence",
+      "relevant_ids": [
+        "7d45adf85d98a9a2-chunk-25e0ddf09fbdd937",
+        "7d45adf85d98a9a2-chunk-b495ae2026405075",
+        "7d45adf85d98a9a2-chunk-474b425af0515773"
+      ]
+    },
+    {
+      "id": "q13",
+      "query": "ReproAgent 如何通过契约约束把论文转化为可运行代码？",
+      "category": "paper_method",
+      "paper": "ReproAgent",
+      "retrieval_query": "ReproAgent implementation contract transform research paper into executable code planning generation audit run verification repair",
+      "relevant_ids": [
+        "699474ffb41801ab-chunk-cf5a4fabc108c549",
+        "699474ffb41801ab-chunk-d03df730da1c64af"
+      ]
+    },
+    {
+      "id": "q14",
+      "query": "ReproAgent 仍面临哪些论文复现保真度方面的困难？",
+      "category": "paper_method",
+      "paper": "ReproAgent",
+      "retrieval_query": "ReproAgent challenges reproduction fidelity missing obligations unsupported implementation choices interface failures",
+      "relevant_ids": [
+        "699474ffb41801ab-chunk-cf5a4fabc108c549",
+        "699474ffb41801ab-chunk-d03df730da1c64af",
+        "699474ffb41801ab-chunk-170808f4213b237d",
+        "699474ffb41801ab-chunk-45f82972f78a96ec"
+      ]
+    },
+    {
+      "id": "q15",
+      "query": "ScientistOne 的 Chain-of-Evidence 方法如何支持自主科研？",
+      "category": "paper_method",
+      "paper": "ScientistOne",
+      "retrieval_query": "ScientistOne Chain-of-Evidence autonomous research claims traceable evidence integrity audit",
+      "relevant_ids": [
+        "9d4fa9d1e9e6b1cd-chunk-d0c164e2d856a105",
+        "9d4fa9d1e9e6b1cd-chunk-d00fdcff3a91441a",
+        "9d4fa9d1e9e6b1cd-chunk-570a3ebfd35ee3de",
+        "9d4fa9d1e9e6b1cd-chunk-314000686f81d0e2"
+      ]
+    },
+    {
+      "id": "q16",
+      "query": "ScientistOne 的端到端系统已经能够生成哪些科研产物？",
+      "category": "paper_method",
+      "paper": "ScientistOne",
+      "retrieval_query": "ScientistOne end-to-end autonomous research outputs solutions algorithm innovations experiments manuscripts",
+      "relevant_ids": [
+        "9d4fa9d1e9e6b1cd-chunk-d0c164e2d856a105",
+        "9d4fa9d1e9e6b1cd-chunk-d00fdcff3a91441a",
+        "9d4fa9d1e9e6b1cd-chunk-314000686f81d0e2"
+      ]
+    },
+    {
+      "id": "q17",
+      "query": "Story2Proposal 如何把研究想法组织成结构化论文提案？",
+      "category": "paper_method",
+      "paper": "Story2Proposal",
+      "retrieval_query": "Story2Proposal research story structured scientific manuscript contract governed multi-agent",
+      "relevant_ids": [
+        "1bd75285b8d6579f-chunk-bc0eb30177904a0a",
+        "1bd75285b8d6579f-chunk-4ea33265d2d38b6a",
+        "1bd75285b8d6579f-chunk-ebabd96a3cfcf96d",
+        "1bd75285b8d6579f-chunk-cb911f3b3874fc42",
+        "1bd75285b8d6579f-chunk-2be8ff60228cdf5a"
+      ]
+    },
+    {
+      "id": "q18",
+      "query": "Story2Proposal 从高层研究概念生成论文时，重点构建哪些部分？",
+      "category": "paper_method",
+      "paper": "Story2Proposal",
+      "retrieval_query": "Story2Proposal high-level research concept manuscript contributions claims experiments structure visual artifacts",
+      "relevant_ids": [
+        "1bd75285b8d6579f-chunk-bc0eb30177904a0a",
+        "1bd75285b8d6579f-chunk-4ea33265d2d38b6a",
+        "1bd75285b8d6579f-chunk-ebabd96a3cfcf96d",
+        "1bd75285b8d6579f-chunk-cb911f3b3874fc42",
+        "1bd75285b8d6579f-chunk-2be8ff60228cdf5a"
+      ]
+    },
+    {
+      "id": "q19",
+      "query": "STRUCTSURVEY 如何进行面向综述生成的结构化 agentic retrieval？",
+      "category": "paper_method",
+      "paper": "STRUCTSURVEY",
+      "retrieval_query": "STRUCTSURVEY structured agentic retrieval survey generation entities relations taxonomies domain graph",
+      "relevant_ids": [
+        "cb501ac9e556ffc2-chunk-b5d526f6345ea6f1",
+        "cb501ac9e556ffc2-chunk-600727c562db3cb5",
+        "cb501ac9e556ffc2-chunk-94bebce1a8e743ab",
+        "cb501ac9e556ffc2-chunk-0f006596ec90cc39",
+        "cb501ac9e556ffc2-chunk-873ca6607cc5eceb"
+      ]
+    },
+    {
+      "id": "q20",
+      "query": "STRUCTSURVEY 如何把检索到的论文组织成连贯的概念结构？",
+      "category": "paper_method",
+      "paper": "STRUCTSURVEY",
+      "retrieval_query": "STRUCTSURVEY organize retrieved papers coherent conceptual structure evolving domain graph methods tasks research directions",
+      "relevant_ids": [
+        "cb501ac9e556ffc2-chunk-b5d526f6345ea6f1",
+        "cb501ac9e556ffc2-chunk-600727c562db3cb5",
+        "cb501ac9e556ffc2-chunk-94bebce1a8e743ab",
+        "cb501ac9e556ffc2-chunk-0f006596ec90cc39",
+        "cb501ac9e556ffc2-chunk-873ca6607cc5eceb"
+      ]
+    }
+  ]
+}

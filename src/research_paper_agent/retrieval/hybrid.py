@@ -37,13 +37,14 @@ class HybridRetriever:
         self,
         query: str,
         *,
+        lexical_query: str | None = None,
         limit: int = 8,
         candidate_limit: int = 30,
         content_type: str | None = None,
         paper_ids: list[str] | None = None,
         metadata_filter: dict[str, Any] | None = None,
     ) -> RetrievalHit:
-        lexical = self.fts5.search(query, candidate_limit, content_type, paper_ids, metadata_filter)
+        lexical = self.fts5.search(lexical_query or query, candidate_limit, content_type, paper_ids, metadata_filter)
         semantic: list[dict[str, Any]] = []
         if self.semantic is not None:
             semantic = self.semantic.search(query, candidate_limit)

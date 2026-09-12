@@ -75,7 +75,68 @@ class MockAgentRunner:
             }
             return {"knowledge_pack.json": package}
         if agent_id == "paper_writer":
-            return {"writing_package.json": {"title": payload["topic"], "outline": ["引言", "相关工作", "讨论", "结论"], "draft": "Mock Harness draft. Connect a real harness for evidence-grounded writing.", "claim_evidence_map": []}}
+            return {"writing_package.json": self._build_writing_package(payload)}
         if agent_id == "citation_auditor":
-            return {"audit_report.json": {"passed": True, "citation_issues": [], "note": "Mock Harness audit only validates workflow wiring."}}
+            return {"audit_report.json": self._build_audit_report(payload)}
         raise ValueError(f"unsupported mock agent: {agent_id}")
+
+    @staticmethod
+    def _knowledge_pack(payload: dict[str, Any]) -> dict[str, Any]:
+        previous = payload.get("previous_output") or {}
+        outputs = previous.get("outputs", previous) if isinstance(previous, dict) else {}
+        package = outputs.get("knowledge_pack.json", {}) if isinstance(outputs, dict) else {}
+        return package if isinstance(package, dict) else {}
+
+    @classmethod
+    def _build_writing_package(cls, payload: dict[str, Any]) -> dict[str, Any]:
+        package = cls._knowledge_pack(payload)
+        evidence = [item for item in package.get("evidence_set", []) if isinstance(item, dict)]
+        claims: list[dict[str, Any]] = []
+        paragraphs: list[str] = []
+        for index, item in enumerate(evidence[:8], start=1):
+            evidence_id = item.get("evidence_id") or item.get("chunk_id")
+            source = str(item.get("source_text") or item.get("content") or "").strip()
+            if not evidence_id or not source:
+                continue
+            claim_id = f"claim-{index:03d}"
+            claims.append({"claim_id": claim_id, "text": source, "evidence_ids": [evidence_id]})
+            paragraphs.append(f"{source} [{evidence_id}]")
+        unresolved = [
+            {"plan_id": item.get("plan_id"), "sub_question": item.get("sub_question")}
+            for item in package.get("subquestion_results", [])
+            if not item.get("evidence_ids")
+        ]
+        return {
+            "title": payload["topic"],
+            "outline": ["引言", "相关工作", "讨论", "结论"],
+            "draft": "\n\n".join(paragraphs),
+            "claim_evidence_map": claims,
+            "evidence_context": evidence[:8],
+            "unresolved_evidence_needs": unresolved,
+            "source_knowledge_pack": package.get("source_artifact"),
+        }
+
+    @classmethod
+    def _build_audit_report(cls, payload: dict[str, Any]) -> dict[str, Any]:
+        previous = payload.get("previous_output") or {}
+        outputs = previous.get("outputs", previous) if isinstance(previous, dict) else {}
+        writing = outputs.get("writing_package.json", {}) if isinstance(outputs, dict) else {}
+        package = cls._knowledge_pack({"previous_output": payload.get("knowledge_output")})
+        evidence = package.get("evidence_set", []) if isinstance(package, dict) else []
+        if not evidence and isinstance(writing, dict):
+            evidence = writing.get("evidence_context", [])
+        evidence_by_id = {str(item.get("evidence_id")): item for item in evidence if isinstance(item, dict) and item.get("evidence_id")}
+        issues: list[dict[str, Any]] = []
+        for claim in writing.get("claim_evidence_map", []) if isinstance(writing, dict) else []:
+            ids = claim.get("evidence_ids", [])
+            if not ids:
+                issues.append({"type": "unsupported_claim", "claim_id": claim.get("claim_id")})
+            for evidence_id in ids:
+                if str(evidence_id) not in evidence_by_id:
+                    issues.append({"type": "missing_evidence", "claim_id": claim.get("claim_id"), "evidence_id": evidence_id})
+        unresolved = writing.get("unresolved_evidence_needs", []) if isinstance(writing, dict) else []
+        if unresolved:
+            issues.append({"type": "unresolved_evidence_needs", "count": len(unresolved)})
+        if not (writing.get("claim_evidence_map", []) if isinstance(writing, dict) else []):
+            issues.append({"type": "empty_draft", "reason": "no evidence-grounded claims were produced"})
+        return {"passed": not issues, "citation_issues": issues, "checked_claim_count": len(writing.get("claim_evidence_map", [])) if isinstance(writing, dict) else 0, "note": "Deterministic citation existence audit; entailment remains human review."}

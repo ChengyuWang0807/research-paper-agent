@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视觉参考答案审核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 system-ui,sans-serif;color:#253338;background:#fff;letter-spacing:0}
+header{padding:18px 24px;border-bottom:1px solid #cedcdd;background:#f5f9f8}h1{margin:0;font-size:23px}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:16px 0 8px}
+p{margin:6px 0}a{color:#096b91}button,select,input,textarea{font:inherit;border:1px solid #a9bdbf;border-radius:4px;padding:7px 10px;background:#fff;color:inherit;min-width:0}
+button{cursor:pointer}button:hover{background:#e6f3ef}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #087d73;outline-offset:2px}
+button.primary{background:#087568;color:#fff;border-color:#087568}label{display:flex;align-items:center;gap:8px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}.toolbar input{width:160px}
+.status{font-size:13px;color:#526769}.badge{background:#e0eee9;color:#126054;padding:3px 7px}.warn{color:#8b4c00}#message{min-height:24px;color:#975109}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:65vh}aside{border-right:1px solid #d4dfe0;padding:16px;background:#fafcfc}aside label{display:block;margin-bottom:12px}aside select{width:100%;margin-top:4px}
+nav{display:flex;flex-direction:column;gap:5px;margin-top:14px}nav button{text-align:left;padding:8px;font-size:12px;overflow-wrap:anywhere}nav button[aria-current=true]{background:#dff0ed;border-color:#1e897a}nav small{display:block;color:#667b7d}
+main{padding:20px;min-width:0}.paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}.source{min-width:0}.source img{display:block;max-width:100%;height:auto;margin:12px auto;border:1px solid #e1e7e7}
+.metadata{color:#5c7072;font-size:12px;overflow-wrap:anywhere}.reference{min-width:0}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border-bottom:1px solid #dce5e4;padding:10px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{font-size:12px;background:#eef5f2}td:first-child,th:first-child{width:94px;font-size:12px;color:#42635e}pre{font:13px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.review{margin-top:20px;padding-top:16px;border-top:2px solid #d3e5e0}.review select{min-width:200px}textarea{display:block;width:100%;min-height:100px;resize:vertical;margin-top:8px}.empty{padding:40px;color:#607879}.formula-render{padding:8px 0;font-size:1.08em;overflow-x:auto}.formula-source{margin-top:6px;color:#526769;font-size:12px}
+/* tex2svgPromise can insert assistive MathML without its hiding stylesheet. */
+.formula-render mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(1px,1px,1px,1px)!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+@media(max-width:1050px){.paper{grid-template-columns:1fr}.layout{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:640px){header{padding:16px}.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #d4dfe0}nav{max-height:170px;overflow:auto}main{padding:16px}.toolbar label{flex-wrap:wrap}.review label{flex-wrap:wrap}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>视觉参考答案审核</h1>
+<p class="status">10 篇论文 · 40 个区域 · 参考答案草稿 <span class="badge">非模型结果审核</span></p>
+<div class="toolbar"><label>审核人 <input id="reviewer" autocomplete="name" placeholder="姓名或署名"></label>
+<button id="export" class="primary">导出审核记录</button><a href="rubric.md" target="_blank" rel="noopener">评分规则</a><span id="progress" class="status"></span></div>
+<div id="message" role="status"></div>
+</header>
+<div class="layout"><aside>
+<label>论文<select id="paper"><option value="">全部论文</option></select></label>
+<label>范围<select id="scope"><option value="priority">优先 5 项</option><option value="all">全部 40 项</option><option value="development">开发集</option><option value="holdout_candidate">测试候选集</option></select></label>
+<label>审核状态<select id="filter"><option value="">全部状态</option><option value="pending">待审核</option><option value="approved">已确认</option><option value="needs_changes">需要修订</option><option value="deferred">暂缓</option></select></label>
+<nav id="regions" aria-label="原文区域"></nav>
+</aside>
+<main><div id="empty" class="empty" hidden>当前筛选下没有区域。</div><div id="detail">
+<h2 id="title"></h2><p id="meta" class="metadata"></p><p id="sourceWarning" class="warn" hidden></p>
+<div class="paper"><div class="source"><h3>原文裁剪</h3><a id="cropLink" target="_blank" rel="noopener"><img id="crop" alt=""></a><a id="pageLink" target="_blank" rel="noopener">完整页面</a><p id="hash" class="metadata"></p></div>
+<div class="reference"><h3>参考答案草稿</h3><table><thead><tr><th>评分维度</th><th>预期内容 · 每点 1 分</th></tr></thead><tbody id="checks"></tbody></table>
+<div class="review"><label>原图和参考答案<select id="decision"><option value="pending">待审核</option><option value="approved">确认参考答案</option><option value="needs_changes">需要修订</option><option value="deferred">暂缓</option></select></label>
+<label for="notes">审核备注</label><textarea id="notes" placeholder="疑问、错误位置或修订意见"></textarea><p id="saved" class="status"></p></div>
+</div></div></div></main></div>
+<script id="packet" type="application/json">__PACKET_JSON__</script>
+<script>
+window.MathJax={startup:{typeset:false},svg:{fontCache:'local'},options:{enableMenu:false}};
+</script>
+<script src="vendor/mathjax-3.2.2/tex-svg.js"></script>
+<script>
+const packet=JSON.parse(document.getElementById('packet').textContent);
+const el=id=>document.getElementById(id);
+const key='rpa-reference-review:'+packet.packet_sha256;
+const labels={pending:'待审核',approved:'已确认',needs_changes:'需要修订',deferred:'暂缓'};
+const dimensions={structure:'表格结构',cell:'关键单元格',footnote:'脚注',formula:'LaTeX',definition:'定义及编号',quote:'原文引句',relation:'结构关系',observation:'可见事实',boundary:'证据边界'};
+let decisions=Object.fromEntries(packet.items.map(i=>[i.id,{id:i.id,status:'pending',notes:'',reviewed_at:null}]));
+let current=null, storageOk=true;
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){
+  el('reviewer').value=typeof saved.reviewer==='string'?saved.reviewer:'';
+  for(const id of Object.keys(decisions)){const d=saved.decisions?.[id];if(d && Object.hasOwn(labels,d.status) && typeof d.notes==='string') decisions[id]={...decisions[id],status:d.status,notes:d.notes,reviewed_at:d.reviewed_at};}
+}}catch(e){storageOk=false;el('message').textContent='浏览器草稿不可用；关闭页面前请导出记录。';}
+for(const p of [...new Set(packet.items.map(i=>i.paper))]){const o=new Option(p,p);el('paper').add(o);}
+function persist(){try{localStorage.setItem(key,JSON.stringify({reviewer:el('reviewer').value,decisions}));storageOk=true;}catch(e){storageOk=false;el('message').textContent='无法保存浏览器草稿；请导出记录。';}updateProgress();}
+function updateProgress(){const count=s=>Object.values(decisions).filter(d=>d.status===s).length;el('progress').textContent=`已确认 ${count('approved')}/40 · 需修订 ${count('needs_changes')} · 暂缓 ${count('deferred')}`;}
+function filtered(){return packet.items.filter(i=>(!el('paper').value||i.paper===el('paper').value)&&(el('scope').value==='all'||(el('scope').value==='priority'?i.priority:i.split===el('scope').value))&&(!el('filter').value||decisions[i.id].status===el('filter').value));}
+function renderNav(){const items=filtered();el('regions').replaceChildren();for(const i of items){const b=document.createElement('button');b.type='button';b.setAttribute('aria-current',String(i.id===current));b.textContent=i.id;const s=document.createElement('small');s.textContent=`${i.paper} · ${labels[decisions[i.id].status]}`;b.append(s);b.onclick=()=>show(i.id);el('regions').append(b);}return items;}
+async function renderMath(element,source){try{if(!window.MathJax?.startup?.promise)throw Error('Local MathJax unavailable');await window.MathJax.startup.promise;const node=await window.MathJax.tex2svgPromise(source,{display:true});if(element.isConnected)element.replaceChildren(node);}catch(error){element.textContent='本地公式组件加载失败，请重新生成审核页面；下方源码仍可查看。';}}
+function show(id){current=id;const i=packet.items.find(x=>x.id===id);el('detail').hidden=!i;el('empty').hidden=!!i;renderNav();if(!i)return;
+el('title').textContent=`${i.paper} · ${i.id}`;el('meta').textContent=`${i.split==='development'?'开发集':'独立测试候选集'} · PDF 第 ${i.source.page} 页 · ${i.content_type} · 坐标 ${i.source.bbox.join(', ')}`;
+el('sourceWarning').textContent=i.source_warning;el('sourceWarning').hidden=!i.source_warning;
+el('crop').src=i.crop_url;el('crop').alt=i.id+' 原文裁剪';el('cropLink').href=i.crop_url;el('pageLink').href=i.page_url;el('hash').textContent='PDF SHA256: '+i.source.pdf_sha256;
+el('checks').replaceChildren();for(const c of i.checks){const tr=document.createElement('tr'),dim=document.createElement('td'),td=document.createElement('td');dim.textContent=dimensions[c.dimension]+' / '+c.id.split(':')[1];if(c.dimension==='formula'){const rendered=document.createElement('div');rendered.className='formula-render';const label=document.createElement('div');label.className='formula-source';label.textContent='LaTeX 源码';const source=document.createElement('pre');source.className='formula-source';source.textContent=c.expected;td.append(rendered,label,source);renderMath(rendered,c.expected);}else{const body=document.createElement('span');body.textContent=c.expected;td.append(body);}tr.append(dim,td);el('checks').append(tr);}
+el('decision').value=decisions[id].status;el('notes').value=decisions[id].notes;showSaved();}
+function showSaved(){el('saved').textContent=storageOk?'浏览器草稿 · 尚未导入项目':'仅当前页面 · 尚未导出';}
+function updateDecision(){if(!current)return;decisions[current]={id:current,status:el('decision').value,notes:el('notes').value,reviewed_at:el('decision').value==='pending'?null:new Date().toISOString()};persist();renderNav();showSaved();}
+el('decision').onchange=updateDecision;el('notes').oninput=updateDecision;el('reviewer').oninput=persist;
+for(const id of ['paper','scope','filter'])el(id).onchange=()=>{const items=filtered();show(items.some(i=>i.id===current)?current:items[0]?.id);};
+el('export').onclick=()=>{const reviewer=el('reviewer').value.trim();if(!reviewer){el('message').textContent='请填写审核人。';el('reviewer').focus();return;}
+const missing=Object.values(decisions).find(d=>d.status==='needs_changes'&&!d.notes.trim());if(missing){el('message').textContent=`${missing.id} 需要填写修订意见。`;el('paper').value='';el('scope').value='all';el('filter').value='';show(missing.id);return;}
+const data={purpose:'reference_review_only',packet_sha256:packet.packet_sha256,reviewer,exported_at:new Date().toISOString(),decisions:Object.values(decisions)};
+const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='visual-reference-decisions-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el('message').textContent='审核记录已导出；尚未导入项目，未批准模型证据。';};
+updateProgress();show(filtered()[0]?.id);
+</script>
+</body></html>

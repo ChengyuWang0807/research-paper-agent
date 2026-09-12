@@ -19,6 +19,7 @@ class DshSettings:
     base_url: str | None = None
     api_key_env: str = "DEEPSEEK_API_KEY"
     dsh_home: str | None = None
+    patch: str | None = None
 
     @classmethod
     def from_environment(cls) -> "DshSettings":
@@ -33,6 +34,7 @@ class DshSettings:
             base_url=os.getenv("RPA_DSH_BASE_URL") or os.getenv("DEEPSEEK_BASE_URL") or None,
             api_key_env=os.getenv("RPA_DSH_API_KEY_ENV", "DEEPSEEK_API_KEY"),
             dsh_home=os.getenv("RPA_DSH_HOME") or None,
+            patch=os.getenv("RPA_DSH_PATCH") or None,
         )
 
 
@@ -55,6 +57,8 @@ class DeepSeekHarnessRunner:
         workspace: Path,
         payload: dict[str, Any],
         run_id: str,
+        *,
+        image_inputs: tuple[str, ...] = (),
     ) -> AgentResult:
         try:
             from deepseek_harness import DeepSeekHarness
@@ -80,10 +84,16 @@ class DeepSeekHarnessRunner:
             Path(self.settings.dsh_home).expanduser().resolve() if self.settings.dsh_home else workspace / "dsh_home"
         )
         dsh_home.mkdir(parents=True, exist_ok=True)
-        prompt = self._build_prompt(contract, system_prompt, payload)
+        for image in image_inputs:
+            image_path = (workspace / image).resolve()
+            if (not image_path.is_relative_to((workspace / "input").resolve())
+                    or not image_path.is_file() or image_path.suffix.lower() not in {".png", ".jpg", ".jpeg"}):
+                raise ValueError("Image input must be an existing image inside workspace/input")
+        prompt = self._build_prompt(contract, system_prompt, payload, image_inputs=image_inputs)
         env = {
             "DSH_SYSTEM_PROMPT": system_prompt,
             "DSH_MODEL": self.settings.model,
+            "RPA_DSH_MODEL": self.settings.model,
             "DSH_CWD": str(workspace.resolve()),
             "DSH_SESSION_ROOT": str(session_root.resolve()),
             "DSH_HOME": str(dsh_home),
@@ -113,6 +123,15 @@ class DeepSeekHarnessRunner:
                 supported = getattr(DeepSeekHarnessConfig, "__annotations__", {})
             except ImportError:
                 supported = {}
+            if self.settings.patch:
+                if self.settings.cordis:
+                    raise ValueError("Use RPA_DSH_PATCH or RPA_DSH_CORDIS, not both")
+                patch = Path(self.settings.patch).expanduser().resolve()
+                if not patch.is_file():
+                    raise FileNotFoundError(f"DSH patch not found: {patch}")
+                if "patches" not in supported:
+                    raise ValueError("Installed DSH SDK does not support patches; upgrade the SDK")
+                harness_kwargs["patches"] = (str(patch),)
             if "base_url" in supported and self.settings.base_url and not self.settings.cordis:
                 harness_kwargs["base_url"] = self.settings.base_url
             if "session_root" in supported:
@@ -144,6 +163,7 @@ class DeepSeekHarnessRunner:
             {
                 "session_id": getattr(result, "session_id", None),
                 "finish_reason": getattr(result, "finish_reason", None),
+                "final_response": getattr(result, "final_response", None),
                 "events": self._jsonable(getattr(result, "events", [])),
                 "notifications": self._jsonable(getattr(result, "notifications", [])),
                 "session_root": getattr(result, "session_root", None),
@@ -158,16 +178,22 @@ class DeepSeekHarnessRunner:
         return AgentResult(contract.agent_id, run_id, RunStatus.SUCCEEDED, outputs)
 
     @staticmethod
-    def _build_prompt(contract: AgentContract, system_prompt: str, payload: dict[str, Any]) -> str:
+    def _build_prompt(
+        contract: AgentContract, system_prompt: str, payload: dict[str, Any],
+        *, image_inputs: tuple[str, ...] = (),
+    ) -> str:
         model_payload = {key: value for key, value in payload.items() if key != "_runtime"}
         payload_text = json.dumps(model_payload, ensure_ascii=False, indent=2)
         required = ", ".join(contract.required_outputs)
+        read_policy = "Only read the INPUT PAYLOAD in this turn"
+        if image_inputs:
+            read_policy += " and use read_image to read only these authorized images: " + json.dumps(image_inputs)
         return (
             "You are executing exactly one contracted Research-Paper-Agent job.\n"
             "Follow the role instructions below as the highest-priority task instructions.\n"
             f"ROLE INSTRUCTIONS:\n{system_prompt}\n\n"
             f"REQUIRED OUTPUT FILES: {required}\n"
-            "Only read the INPUT PAYLOAD in this turn and write the required JSON files under output/. "
+            f"{read_policy} and write the required JSON files under output/. "
             "Do not inspect or summarize DSH internals, prior runs, skills, logs, manifests, or files outside "
             "the current workspace. Do not write any extra report or prose file. Do not put runtime paths, "
             "session diagnostics, tool traces, or unsupported claims into the contracted JSON. "
